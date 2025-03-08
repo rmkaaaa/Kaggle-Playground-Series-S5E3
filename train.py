@@ -30,3 +30,7 @@ def finite(values):
         raise ValueError("Nonfinite result")
 
 
+
+
+def features(df):
+    x = df.drop(columns=["id", "rainfall"], errors="ignore").copy()

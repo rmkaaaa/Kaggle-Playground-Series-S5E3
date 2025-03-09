@@ -34,3 +34,6 @@ def finite(values):
 
 def features(df):
     x = df.drop(columns=["id", "rainfall"], errors="ignore").copy()
+    phase = x.pop("day") * 2 * np.pi / 365
+    x["season_sin"] = np.sin(phase)
+    x["season_cos"] = np.cos(phase)

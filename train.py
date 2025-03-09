@@ -37,3 +37,6 @@ def features(df):
     phase = x.pop("day") * 2 * np.pi / 365
     x["season_sin"] = np.sin(phase)
     x["season_cos"] = np.cos(phase)
+    angle = np.deg2rad(x.pop("winddirection"))
+    x["wind_x"] = x.windspeed * np.cos(angle)
+    x["wind_y"] = x.windspeed * np.sin(angle)

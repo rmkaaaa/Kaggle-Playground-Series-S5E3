@@ -40,3 +40,4 @@ def features(df):
     angle = np.deg2rad(x.pop("winddirection"))
     x["wind_x"] = x.windspeed * np.cos(angle)
     x["wind_y"] = x.windspeed * np.sin(angle)
+    x["range"] = x.maxtemp - x.mintemp

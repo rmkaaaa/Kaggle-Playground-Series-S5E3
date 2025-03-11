@@ -43,3 +43,8 @@ def features(df):
     x["range"] = x.maxtemp - x.mintemp
     x["depression"] = x.temparature - x.dewpoint
     return x
+
+
+def linear():
+    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
+                         LogisticRegression(C=.3, max_iter=500))

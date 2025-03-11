@@ -41,3 +41,5 @@ def features(df):
     x["wind_x"] = x.windspeed * np.cos(angle)
     x["wind_y"] = x.windspeed * np.sin(angle)
     x["range"] = x.maxtemp - x.mintemp
+    x["depression"] = x.temparature - x.dewpoint
+    return x

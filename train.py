@@ -48,3 +48,9 @@ def features(df):
 def linear():
     return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
                          LogisticRegression(C=.3, max_iter=500))
+
+
+def trees():
+    return HistGradientBoostingClassifier(max_leaf_nodes=7, max_iter=90,
+                                          learning_rate=.05, l2_regularization=5,
+                                          random_state=SEED)

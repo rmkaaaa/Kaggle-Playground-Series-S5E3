@@ -54,3 +54,8 @@ def trees():
     return HistGradientBoostingClassifier(max_leaf_nodes=7, max_iter=90,
                                           learning_rate=.05, l2_regularization=5,
                                           random_state=SEED)
+
+
+def candidates(train, future):
+    y = train.rainfall
+    yield "prior", np.full(len(future), y.mean())

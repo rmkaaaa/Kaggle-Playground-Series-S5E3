@@ -61,3 +61,7 @@ def candidates(train, future):
     yield "prior", np.full(len(future), y.mean())
     x, z = features(train), features(future)
     yield "cloud", linear().fit(x[["cloud"]], y).predict_proba(z[["cloud"]])[:, 1]
+    a = linear().fit(x, y).predict_proba(z)[:, 1]
+    b = trees().fit(x, y).predict_proba(z)[:, 1]
+    yield "linear", a
+    yield "trees", b

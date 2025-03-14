@@ -59,3 +59,5 @@ def trees():
 def candidates(train, future):
     y = train.rainfall
     yield "prior", np.full(len(future), y.mean())
+    x, z = features(train), features(future)
+    yield "cloud", linear().fit(x[["cloud"]], y).predict_proba(z[["cloud"]])[:, 1]

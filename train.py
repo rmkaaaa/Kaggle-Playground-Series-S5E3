@@ -65,3 +65,4 @@ def candidates(train, future):
     b = trees().fit(x, y).predict_proba(z)[:, 1]
     yield "linear", a
     yield "trees", b
+    yield "blend", (a + b) / 2

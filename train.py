@@ -66,3 +66,7 @@ def candidates(train, future):
     yield "linear", a
     yield "trees", b
     yield "blend", (a + b) / 2
+
+
+def folds(df):
+    return StratifiedKFold(5, shuffle=True, random_state=SEED).split(df, df.rainfall)

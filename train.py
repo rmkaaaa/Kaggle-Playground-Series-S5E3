@@ -70,3 +70,13 @@ def candidates(train, future):
 
 def folds(df):
     return StratifiedKFold(5, shuffle=True, random_state=SEED).split(df, df.rainfall)
+
+
+def evaluate(df):
+    rows = []
+    for i, (a, b) in enumerate(folds(df)):
+        valid = df.iloc[b]
+        for name, p in candidates(df.iloc[a], valid):
+            rows.append(dict(fold=i, model=name, auc=roc_auc_score(valid.rainfall, p),
+                             brier=brier_score_loss(valid.rainfall, p)))
+    return pd.DataFrame(rows)

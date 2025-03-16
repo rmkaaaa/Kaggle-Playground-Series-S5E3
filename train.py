@@ -88,3 +88,15 @@ def submit(test, p):
     if not sample.id.equals(test.id) or not np.all((0 <= p) & (p <= 1)):
         raise ValueError("Invalid rain submission")
     sample.assign(rainfall=p).to_csv("submission.csv", index=False)
+
+
+def main():
+    train, test = read("train"), read("test")
+    unique(train.id)
+    unique(test.id)
+    scores = evaluate(train)
+    scores.to_csv("folds.csv", index=False)
+    summary = scores.groupby("model").agg(auc=("auc", "mean"), sd=("auc", "std"),
+                                          brier=("brier", "mean"))
+    summary.to_csv("scores.csv")
+    print(summary)

@@ -80,3 +80,11 @@ def evaluate(df):
             rows.append(dict(fold=i, model=name, auc=roc_auc_score(valid.rainfall, p),
                              brier=brier_score_loss(valid.rainfall, p)))
     return pd.DataFrame(rows)
+
+
+def submit(test, p):
+    sample = read("sample_submission")
+    finite(p)
+    if not sample.id.equals(test.id) or not np.all((0 <= p) & (p <= 1)):
+        raise ValueError("Invalid rain submission")
+    sample.assign(rainfall=p).to_csv("submission.csv", index=False)

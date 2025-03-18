@@ -100,3 +100,5 @@ def main():
                                           brier=("brier", "mean"))
     summary.to_csv("scores.csv")
     print(summary)
+    best = summary.auc.idxmax()
+    submit(test, next(p for k, p in candidates(train, test) if k == best))

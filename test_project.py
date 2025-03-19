@@ -11,3 +11,6 @@ template = t.read("sample_submission")
 class Checks(unittest.TestCase):
     def test_scores(self):
         self.assertFalse(s.isna().any().any())
+
+    def test_training_size(self):
+        self.assertTrue(len(t.read("train")) == 2190)

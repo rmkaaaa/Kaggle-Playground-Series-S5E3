@@ -102,3 +102,7 @@ def main():
     print(summary)
     best = summary.auc.idxmax()
     submit(test, next(p for k, p in candidates(train, test) if k == best))
+
+
+if __name__ == "__main__":
+    main()

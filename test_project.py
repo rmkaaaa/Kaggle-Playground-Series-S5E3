@@ -14,3 +14,6 @@ class Checks(unittest.TestCase):
 
     def test_training_size(self):
         self.assertTrue(len(t.read("train")) == 2190)
+
+    def test_candidate_count(self):
+        self.assertTrue(len(s)==5)

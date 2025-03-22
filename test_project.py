@@ -17,3 +17,6 @@ class Checks(unittest.TestCase):
 
     def test_candidate_count(self):
         self.assertTrue(len(s)==5)
+
+    def test_auc_bounds(self):
+        self.assertTrue(s.auc.between(0,1).all())

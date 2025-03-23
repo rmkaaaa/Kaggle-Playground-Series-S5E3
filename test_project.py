@@ -20,3 +20,6 @@ class Checks(unittest.TestCase):
 
     def test_auc_bounds(self):
         self.assertTrue(s.auc.between(0,1).all())
+
+    def test_fold_count(self):
+        self.assertTrue(len(pd.read_csv("folds.csv"))==25)

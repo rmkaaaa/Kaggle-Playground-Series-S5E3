@@ -23,3 +23,6 @@ class Checks(unittest.TestCase):
 
     def test_fold_count(self):
         self.assertTrue(len(pd.read_csv("folds.csv"))==25)
+
+    def test_identifier_exclusion(self):
+        self.assertTrue("id" not in t.features(t.read("train")))

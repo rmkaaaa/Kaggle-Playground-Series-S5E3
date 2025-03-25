@@ -26,3 +26,6 @@ class Checks(unittest.TestCase):
 
     def test_identifier_exclusion(self):
         self.assertTrue("id" not in t.features(t.read("train")))
+
+    def test_target_exclusion(self):
+        self.assertTrue("rainfall" not in t.features(t.read("train")))

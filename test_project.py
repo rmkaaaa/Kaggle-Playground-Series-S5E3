@@ -29,3 +29,6 @@ class Checks(unittest.TestCase):
 
     def test_target_exclusion(self):
         self.assertTrue("rainfall" not in t.features(t.read("train")))
+
+    def test_probability_bounds(self):
+        self.assertTrue(out.rainfall.between(0,1).all())

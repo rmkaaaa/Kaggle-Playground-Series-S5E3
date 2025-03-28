@@ -32,3 +32,6 @@ class Checks(unittest.TestCase):
 
     def test_probability_bounds(self):
         self.assertTrue(out.rainfall.between(0,1).all())
+
+    def test_template_schema(self):
+        self.assertTrue(list(out)==list(template))

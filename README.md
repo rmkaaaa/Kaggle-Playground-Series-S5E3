@@ -14,4 +14,17 @@ Mean ROC AUC rose from 0.8742 for cloud alone to 0.8944 for logistic regression.
 
 Для итогового прогноза выбрана логистическая регрессия по среднему ROC AUC. Разница со смесью мала.
 
+## Reproduce
+
+Place train.csv, test.csv and sample_submission.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
